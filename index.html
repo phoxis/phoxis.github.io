@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arjun Pakrashi</title>
+<meta name="description" content="Academic CV of Arjun Pakrashi">
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #1f2933;
+  --muted: #5f6b76;
+  --accent: #227fc1;
+  --accent-soft: #b7a5e5;
+  --line: #d9e2ea;
+  --panel: #f5f8fb;
+}
+:root[data-theme="dark"] {
+  --bg: #12171c;
+  --text: #e3e8ed;
+  --muted: #9aa7b3;
+  --accent: #5fb0e8;
+  --accent-soft: #b7a5e5;
+  --line: #2a343d;
+  --panel: #1a2128;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+nav .inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.25rem;
+}
+nav .links { display: none; flex-direction: column; flex-basis: 100%; padding: 0.3rem 0 0.5rem; }
+nav.open .links { display: flex; }
+nav a {
+  color: var(--muted);
+  padding: 0.35rem 0.7rem;
+  border-left: 2px solid transparent;
+}
+nav a:hover { color: var(--accent); text-decoration: none; }
+nav a.active { color: var(--accent); font-weight: bold; border-left-color: var(--accent); }
+nav .spacer { flex: 1; }
+@media (min-width: 900px) {
+  html { scroll-padding-top: 1rem; }
+  body { padding-left: 15rem; }
+  nav {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 15rem;
+    border-bottom: none;
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
+  }
+  nav .inner {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    min-height: 100%;
+    padding: 2.4rem 1rem 1.5rem;
+  }
+  nav .links { display: flex; padding: 0; gap: 0.1rem; order: 1; }
+  nav #menu { display: none; }
+  nav .spacer { display: none; }
+  nav #theme { align-self: flex-start; margin: 1.2rem 0 0 0.7rem; order: 2; }
+}
+button {
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+}
+main { max-width: 60rem; margin: 0 auto; padding: 2.2rem 1.25rem 3rem; }
+header { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+header .photo { width: 8rem; height: 8rem; border-radius: 50%; object-fit: cover; }
+header .identity { flex: 1; min-width: 16rem; }
+section img { max-width: 100%; height: auto; }
+header h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  line-height: 1.15;
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+header .tagline { margin: 0.35rem 0 0; color: var(--muted); }
+header .social {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font-size: 0.92rem;
+}
+header .pdf {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.4rem;
+  font-size: 0.88rem;
+}
+section { margin-top: 2.6rem; }
+h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.35rem;
+  font-size: 1.35rem;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+h3 { margin: 1.4rem 0 0.5rem; font-size: 1rem; color: var(--accent); }
+h3 .aside { margin-left: 0.6rem; font-weight: normal; font-size: 0.85rem; color: var(--muted); }
+p { margin: 0.4rem 0; }
+ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+li.light { list-style: none; color: var(--muted); font-size: 0.9rem; }
+.muted { color: var(--muted); font-size: 0.9em; }
+.accent { color: var(--accent); }
+.tag { border: 1px solid var(--line); border-radius: 0.5rem; padding: 0 0.4rem; font-size: 0.85em; }
+.entry { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1rem; margin-bottom: 0.9rem; }
+.entry .date { color: var(--muted); font-size: 0.92rem; text-align: right; padding-top: 0.1rem; }
+.entry .body { border-left: 1px solid var(--line); padding-left: 1rem; }
+.entry .head { display: flex; justify-content: space-between; gap: 0 1rem; flex-wrap: wrap; }
+.entry .loc { color: var(--muted); font-size: 0.92rem; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1rem; }
+table { border-collapse: collapse; }
+td { padding: 0.2rem 0.8rem 0.2rem 0; vertical-align: top; }
+.pubtools { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.4rem; }
+.pubtools input {
+  flex: 1;
+  min-width: 14rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.45rem 0.7rem;
+}
+.pubtools .count { color: var(--muted); font-size: 0.88rem; }
+ol.pubs { list-style: none; margin: 0; padding: 0; }
+li.pub { display: grid; grid-template-columns: 3rem 2.6rem 1fr; gap: 0 0.5rem; margin-bottom: 0.85rem; }
+.pubyear { color: var(--muted); font-size: 0.92rem; text-align: right; }
+.pubno { color: var(--muted); font-size: 0.92rem; }
+.pubauthors { font-size: 0.95rem; }
+.pubvenue { font-size: 0.95rem; }
+.pubextra { font-size: 0.92rem; }
+.ident { font-size: 0.88rem; }
+.hidden { display: none !important; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 640px) {
+  header h1 { font-size: 1.9rem; }
+  .entry { grid-template-columns: 1fr; }
+  .entry .date { text-align: left; }
+  .entry .body { border-left: none; padding-left: 0; }
+  .cols { grid-template-columns: 1fr; }
+  li.pub { grid-template-columns: 2.6rem 1fr; }
+  .pubyear { display: none; }
+}
+@media print {
+  nav, .pubtools, .pdf { display: none; }
+  body { padding-left: 0; }
+  main > section.hidden { display: block !important; }
+}
+</style>
+</head>
+<body data-nav="scroll">
+<nav><div class="inner"><button id="menu" type="button" aria-expanded="false">Menu</button><span class="spacer"></span><button id="theme" type="button">Dark mode</button><div class="links"><a href="#about">About</a><a href="#academic-appointments">Academic Appointments</a><a href="#education">Education</a><a href="#industry-experience">Industry Experience</a><a href="#supervision">Supervision</a><a href="#teaching">Teaching</a><a href="#scholarships-awards-and-funding">Scholarships, Awards and Funding</a><a href="#invited-talks">Invited Talks</a><a href="#academic-and-professional-service">Academic and Professional Service</a><a href="#publications">Publications</a></div></div></nav>
+<main>
+<header>
+
+<div class="identity">
+<h1>Arjun Pakrashi</h1>
+<p class="tagline">Assistant Professor, School of Computer Science, University College Dublin</p>
+<ul class="social"><li><a href="mailto:arjun.pakrashi@ucd.ie">arjun.pakrashi@ucd.ie</a></li><li><a href="https://scholar.google.com/citations?user=fXStBUYAAAAJ">Google Scholar</a></li><li><a href="https://github.com/phoxis">phoxis</a></li><li><a href="https://www.linkedin.com/in/arjun-pakrashi-447299b/">LinkedIn</a></li><li><a href="https://twitter.com/phoxis">@phoxis</a></li></ul>
+
+</div>
+</header>
+<section id="about"><h2>About</h2><!-- Static "About" page. Plain HTML, edited by hand. Not part of the PDF. -->
+<p>
+   My research interests include machine learning, robust machine learning models, interpretable and explainable AI, multi-label classification, ensemble methods, and anomaly detection.
+</p>
+<p>
+   I received the B.Sc. degree (Hons.) in computer science from Calcutta University (CU), India, in 2011, the master’s degree in computer science from Banaras Hindu University (BHU), India, in 2013, and the Ph.D. degree in computer science from University College Dublin (UCD), Ireland, in 2020. I worked in industry in 2015 for a couple of years as a software developer. After my PhD, I worked as a postdoctoral research fellow in Insight Centre for Data Analytics (UCD) during 2020 - 2021, and in VistaMilk Science Foundation Ireland Research Centers, UCD during 2021 - 2023. After that I joined UCD School of Computer Science as an Assistant Professor in 2023.
+</p>
+<!--<p>
+  Any HTML is allowed here, including links such as
+  <a href="https://scholar.google.com/citations?user=fXStBUYAAAAJ">Google Scholar</a>
+  and images placed in the <code>web</code> folder, for example
+  <code>&lt;img src="figure.png" alt="..."&gt;</code>.
+</p>-->
+</section>
+<section id="academic-appointments"><h2>Academic Appointments</h2><div class="entry"><div class="date">Aug 2023 – Present</div><div class="body"><div class="head"><span class="title"><strong>Lecturer/Assistant Professor</strong></span><span class="loc">Dublin, Ireland &thinsp;/&thinsp; Beijing, China</span></div><ul><li>School of Computer Science, University College Dublin</li><li class="light">Beijing-Dublin International College (BDIC), Beijing, China</li></ul></div></div><div class="entry"><div class="date">Jan 2023 – Aug 2023</div><div class="body"><div class="head"><span class="title"><strong>Post-doctoral Researcher</strong></span><span class="loc">Dublin, Ireland</span></div><ul><li>Insight Centre for Data Analytics, University College Dublin</li><li class="light">Project: eXplainable Artificial Algorithms to abstain ambiguous predictions with explanation</li></ul></div></div><div class="entry"><div class="date">Jan 2021 – Jan 2023</div><div class="body"><div class="head"><span class="title"><strong>Post-doctoral Researcher</strong></span><span class="loc">Dublin, Ireland</span></div><ul><li>VistaMilk, Insight Centre, University College Dublin</li><li class="light">Project: Animal health: Early detection of mastitis in cows using machine learning</li></ul></div></div><div class="entry"><div class="date">Jan 2020 – Jan 2021</div><div class="body"><div class="head"><span class="title"><strong>Post-doctoral Researcher</strong></span><span class="loc">Dublin, Ireland</span></div><ul><li>Insight Centre for Data Analytics, University College Dublin</li><li class="light">Project: DeepNovelty: Using Deep Recurrent Neural Networks for Novelty Detection in Data Streams</li></ul></div></div><div class="entry"><div class="date">Sep 2019 – Dec 2019</div><div class="body"><div class="head"><span class="title"><strong>Research Assistant</strong></span><span class="loc">Dublin, Ireland</span></div><ul><li>Insight Centre for Data Analytics, University College Dublin</li></ul></div></div></section>
+<section id="education"><h2>Education</h2><div class="entry"><div class="date">2015 – 2019</div><div class="body"><div class="head"><span class="title"><strong>PhD in Machine Learning</strong></span><span class="loc">Dublin, Ireland</span></div><ul><li>School of Computer Science, University College Dublin – Insight Centre for Data Analytics</li><li>Advisor: Assoc. Prof. Brian Mac&nbsp;Namee. Secondary advisor: Prof. Barry Smyth</li><li class="light"><strong>Thesis</strong>: <em> Improving Multi-label Classification Using Inter-label Associations and a New Kalman Filter Based Ensemble Method</em></li></ul></div></div><div class="entry"><div class="date">2011 – 2013</div><div class="body"><div class="head"><span class="title"><strong>MSc in Computer Science</strong></span><span class="loc">Varanasi, India</span></div><ul><li>Banaras Hindu University (BHU)</li><li>Advisor: Prof. K. K. Shukla</li><li class="light"><strong>Thesis</strong>: <em> Two New Approaches to Train Feed-Forward Artificial Neural Networks</em></li><li class="light">First class with distinction</li></ul></div></div><div class="entry"><div class="date">2007 – 2011</div><div class="body"><div class="head"><span class="title"><strong>BSc (Hons.) in Computer Science</strong></span><span class="loc">Calcutta, India</span></div><ul><li>Asutosh College, University of Calcutta</li><li>Advisor: Gautam Mahapatra</li><li class="light"><strong>Thesis</strong>: <em> Study and Development of a 32 bit Monolithic Kernel on IA-32 Microprocessor Family</em></li><li class="light">First class (Hons.)</li></ul></div></div></section>
+<section id="industry-experience"><h2>Industry Experience</h2><div class="entry"><div class="date">2015 – 2019</div><div class="body"><div class="head"><span class="title"><strong>Industry Partner</strong>, AVIVA</span><span class="loc">Dublin, Ireland</span></div><ul><li>Propensity modelling for different insurance products</li><li class="light">Worked on propensity models and cross-sell models, provided reports and trained model prototypes for use.</li></ul></div></div><div class="entry"><div class="date">2013 – 2015</div><div class="body"><div class="head"><span class="title"><strong>Software Developer</strong>, Novell</span><span class="loc">Bangalore, India</span></div><ul><li>NetIQ AppManager, an enterprise IT monitoring solution (APAC HQ)</li><li class="light">Designed and implemented new modules and enhancements across five release cycles, including new features, pluggable modules and proof-of-concept demos, totalling approximately 8k lines of production code.</li><li class="light">Worked mainly in C and Perl on a variety of *nix systems, including Linux (RHEL, SuSE Enterprise, CentOS), BSD, Solaris Enterprise, AIX, IRIX, HP-UX, Red Hat Cluster, IBM PowerVM and Hadoop clusters.</li></ul></div></div></section>
+<section id="supervision"><h2>Supervision</h2><h3>PhD Students</h3><ul><li><strong>Manya Singh</strong> — (Primary Supervisor), 2024 – present</li><li><strong>Yiteng Zhang</strong> — (Co-Supervisor), 2023 – present</li></ul><h3>Masters Students</h3><ul><li><strong>Drishti Kamamth</strong> — MSc in Computer Science, University College Dublin, 2026</li></ul></section>
+<section id="teaching"><h2>Teaching</h2><div class="entry"><div class="date">2023 – 2026</div><div class="body"><strong>Module Coordinator/Lecturer</strong>, Beijing-Dublin International College, Beijing, China<ul><li>COMP1001J Introduction to Programming <span class="muted">(2023, 2024, 2025, 2026)</span></li><li>COMP2012J Operating Systems <span class="muted">(2023, 2024, 2025, 2026)</span></li><li>COMP3010J Machine Learning <span class="muted">(2023, 2024, 2025, 2026)</span></li><li>SCI30010 Introduction to Scientific Research <span class="muted">(2024)</span></li></ul></div></div><div class="entry"><div class="date">2016 – 2022</div><div class="body"><strong>Teaching Assistant/Demonstrator</strong>, University College Dublin, Dublin, Ireland<ul><li>COMP30870 Graph Algorithms</li><li>COMP30010 Foundations of Computing</li><li>COMP47490 Machine Learning</li><li>COMP30080 Computer Systems</li><li>COMP30760 Data Science in Python</li><li>COMP30680 Web Application Development (Conversion)</li></ul></div></div></section>
+<section id="scholarships-awards-and-funding"><h2>Scholarships, Awards and Funding</h2><div class="entry"><div class="date">2023</div><div class="body">UCD STEM Challenge Fund, University College Dublin</div></div><div class="entry"><div class="date">2019</div><div class="body">Best Technical Paper Award, AI-2019: 39th SGAI International Conference on Artificial Intelligence, Cambridge, England [C5]</div></div><div class="entry"><div class="date">2015 – 2019</div><div class="body">PhD Scholarship, University College Dublin, Ireland</div></div><div class="entry"><div class="date">2015</div><div class="body">Junior Research Fellowship, Indian Statistical Institute, India</div></div></section>
+<section id="invited-talks"><h2>Invited Talks</h2><div class="entry"><div class="date">2025</div><div class="body">Invited talk, Philip Morris International R&amp;D Center, Yerevan, Armenia: <em> Notes on Machine Learning Model Ambiguity</em></div></div></section>
+<section id="academic-and-professional-service"><h2>Academic and Professional Service</h2><h3>External Examining</h3><ul><li>External Examiner, MSc in Data Analytics, TU Dublin, Ireland <span class="muted">(2026 – present)</span></li></ul><h3>Conference Chairing</h3><ul><li>Lead Chair, 32nd Irish Conference on Artificial Intelligence and Cognitive Science (AICS) <span class="muted">(2024)</span></li><li>Lead Chair, 29th Irish Conference on Artificial Intelligence and Cognitive Science (AICS) <span class="muted">(2021)</span></li><li>Co-Chair, 28th Irish Conference on Artificial Intelligence and Cognitive Science (AICS) <span class="muted">(2020)</span></li><li>Session Chair, 15th International Conference on Agents and Artificial Intelligence (ICAART), Lisbon, Portugal <span class="muted">(2023)</span></li><li>Session Chair, IEEE International Conference on Systems, Man, and Cybernetics (SMC), Prague, Czech Republic <span class="muted">(2022)</span></li></ul><h3>Programme Committee</h3><ul><li>ICDM, Shenyang, China <span class="muted">(2026)</span></li><li>CIKM, Rome, Italy <span class="muted">(2026)</span></li><li>ECML/PKDD, Naples, Italy <span class="muted">(2026)</span></li><li>19th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI) <span class="muted">(2026)</span></li><li>Irish Conference on Artificial Intelligence and Cognitive Science (AICS) <span class="muted">(2020, 2022, 2025)</span></li><li>BDIC Conference on Computer Science and Electrical/Electronics Engineering <span class="muted">(2024, 2025, 2026)</span></li><li>ACM International Conference on Information and Knowledge Management (CIKM) <span class="muted">(2020, 2021, 2022)</span></li></ul><h3>Editorial</h3><ul><li>Lead Editor, Special Issue on AICS 2021, Expert Systems: The Journal of Knowledge Engineering, Wiley <span class="muted">(2022)</span></li></ul><h3>Funding Proposal Review</h3><ul><li>The Icelandic Research Fund <span class="muted">(2025)</span></li><li>Partnership for Advanced Computing in Europe (PRACE), Distributed European Computing Initiative (DECI) proposal 17 <span class="muted">(2020)</span></li></ul><h3>Journal Reviewing <span class="aside">2020 – present</span></h3><ul><li>IEEE Access, Information Fusion, Artificial Intelligence Review, Expert Systems With Applications, Neural Processing Letters, Journal of Dairy Science, Food and Bioprocess Technology, IEEE Transactions on Neural Networks and Learning Systems, Springer SN Computer Science</li></ul><h3>Membership and Other Activities</h3><ul><li>Member, Artificial Intelligence Association of Ireland (AIAI) <span class="muted">(2020 – present)</span></li><li>Meeting Group Chair and Organiser, VistaMilk Monthly Mastitis Meeting (VM4) group <span class="muted">(2021)</span></li><li>Volunteer, ECML/PKDD and Insight Students’ Conference <span class="muted">(2018)</span></li></ul></section>
+<section id="publications"><h2>Publications</h2><h3>Journal Articles</h3><ol class="pubs"><li class="pub" data-year="2026"><span class="pubyear">2026</span><span class="pubno">J11</span><div class="pubbody"><div class="pubtitle"><strong>Towards efficient 3D Gaussian Splatting reconstruction with PairVPR-based image selection: A glacier UAV case study.</strong></div><div class="pubauthors">Sicheng Zhao, <strong>A. Pakrashi</strong>, Soumyabrata Dev</div><div class="pubvenue"><em>Applied Computing and Geosciences</em>, Elsevier <span class="muted">(I.F. 4.0)</span></div></div></li><li class="pub" data-year="2025"><span class="pubyear">2025</span><span class="pubno">J10</span><div class="pubbody"><div class="pubtitle"><strong>Multi-regional CO2 emission forecasting using advanced machine learning and temporal feature engineering</strong></div><div class="pubauthors">Y. Zhang, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>Environmental Modelling &amp; Software</em>, Elsevier <span class="muted">(I.F. 5.2)</span></div></div></li><li class="pub" data-year="2023"><span class="pubyear">2023</span><span class="pubno">J9</span><div class="pubbody"><div class="pubtitle"><strong>ML-KFHE: Multi-label ensemble classification algorithm exploiting sensor fusion properties of the Kalman filter</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong>, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>SN Computer Science</em>, Springer <span class="muted">(I.F. 3.78)</span></div></div></li><li class="pub" data-year="2023"><span class="pubyear"></span><span class="pubno">J8</span><div class="pubbody"><div class="pubtitle"><strong>CowMesh: A Data-mesh Architecture to Unify Dairy Industry Data for Prediction and Monitoring</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong>, D. Wallace, B. Mac&nbsp;Namee, D. Greene, C. Guéret</div><div class="pubvenue"><em>Frontiers in Artificial Intelligence</em> <span class="muted">(I.F. 6.7)</span></div></div></li><li class="pub" data-year="2023"><span class="pubyear"></span><span class="pubno">J7</span><div class="pubbody"><div class="pubtitle"><strong>Counterfactual Explanations for Misclassified Images: How Human and Machine Explanations Differ</strong></div><div class="pubauthors">E. Delaney, <strong>A. Pakrashi</strong>, D. Greene, M. T. Keane</div><div class="pubvenue"><em>Artificial Intelligence</em> <span class="muted">(I.F. 4.7)</span></div></div></li><li class="pub" data-year="2023"><span class="pubyear"></span><span class="pubno">J6</span><div class="pubbody"><div class="pubtitle"><strong>Early detection of subclinical mastitis in lactating dairy cows using cow level features</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong>, C. Ryan, C. Gueret, D. P. Berry, M. Corcoran, M. T. Keane, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>Journal of Dairy Science</em> <span class="muted">(I.F. 4.8)</span></div></div></li><li class="pub" data-year="2022"><span class="pubyear">2022</span><span class="pubno">J5</span><div class="pubbody"><div class="pubtitle"><strong>The Deep Radial Basis Function Data Descriptor (D-RBFDD) Network: A One-Class Neural Network for Anomaly Detection</strong></div><div class="pubauthors">M. H. Bazargani, <strong>A. Pakrashi</strong>, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>IEEE Access</em> <span class="muted">(I.F. 4.2)</span></div></div></li><li class="pub" data-year="2021"><span class="pubyear">2021</span><span class="pubno">J4</span><div class="pubbody"><div class="pubtitle"><strong>A Multi-label Cascaded Neural Network Classification Algorithm for Automatic Training and Evolution of Deep Cascaded Architecture</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong>, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>Expert Systems</em> <span class="muted">(I.F. 3.3)</span></div></div></li><li class="pub" data-year="2020"><span class="pubyear">2020</span><span class="pubno">J3</span><div class="pubbody"><div class="pubtitle"><strong>KalmanTune: A Kalman Filter Based Tuning Method to Make Boosted Ensembles Robust to Class-Label Noise</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong>, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>IEEE Access</em> <span class="muted">(I.F. 4.2)</span></div></div></li><li class="pub" data-year="2019"><span class="pubyear">2019</span><span class="pubno">J2</span><div class="pubbody"><div class="pubtitle"><strong>Kalman Filter-based Heuristic Ensemble (KFHE): A new perspective on multi-class ensemble classification using Kalman filters</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong>, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>Information Sciences</em> <span class="muted">(I.F. 6.0)</span></div></div></li><li class="pub" data-year="2016"><span class="pubyear">2016</span><span class="pubno">J1</span><div class="pubbody"><div class="pubtitle"><strong>A Kalman filtering induced heuristic optimization based partitional data clustering</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong>, B. B. Chaudhuri</div><div class="pubvenue"><em>Information Sciences</em> <span class="muted">(I.F. 6.0)</span></div></div></li></ol><h3>Conference and Workshop Papers</h3><ol class="pubs"><li class="pub" data-year="2026"><span class="pubyear">2026</span><span class="pubno">C28</span><div class="pubbody"><div class="pubtitle"><strong>Does Model Uncertainty Track Human Ambiguity? Evidence from Multi-Annotator Vision Benchmarks</strong></div><div class="pubauthors">M. Singh, <strong>A. Pakrashi</strong></div><div class="pubvenue"><em>2026 IEEE International Conference on Data Mining Workshops (ICDMW)</em></div></div></li><li class="pub" data-year="2026"><span class="pubyear"></span><span class="pubno">C27</span><div class="pubbody"><div class="pubtitle"><strong>Joint Estimation of Heat-Pump, Electric Vehicle, and Photovoltaic Adoption from Aggregate Load Signals</strong></div><div class="pubauthors">D. Sood, <strong>A. Pakrashi</strong>, S. Dev, J. O’Donnel</div><div class="pubvenue"><em>19th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2026"><span class="pubyear"></span><span class="pubno">C26</span><div class="pubbody"><div class="pubtitle"><strong>Predictive Multiplicity in Sparse Decision Tree Rashomon Sets for Forecasting the Direction of Daily Atmospheric CO2 Change</strong></div><div class="pubauthors">Y. Zhang, M. Singh, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>19th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2026"><span class="pubyear"></span><span class="pubno">C25</span><div class="pubbody"><div class="pubtitle"><strong>SERAC: Stratified Equivalence for Agentic CUDA Optimization of COLMAP’s Sparse Reconstruction Front End</strong></div><div class="pubauthors">S. Zhao, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>19th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2026"><span class="pubyear"></span><span class="pubno">C24</span><div class="pubbody"><div class="pubtitle"><strong>Effect of Class Weighting on the Calibration of Coastal Vegetation Line Detection</strong></div><div class="pubauthors">Y. Li, P. Dey, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>19th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2025"><span class="pubyear">2025</span><span class="pubno">C23</span><div class="pubbody"><div class="pubtitle"><strong>MoCLIP-Lite: Efficient Video Recognition by Fusing CLIP with Motion Vectors</strong></div><div class="pubauthors">B. Huang, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>18th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2025"><span class="pubyear"></span><span class="pubno">C22</span><div class="pubbody"><div class="pubtitle"><strong>3D Glacier Reconstruction in Challenging Environments: A Comparative Study of Traditional and Deep Learning Approaches</strong></div><div class="pubauthors">S. Zhao, Y. Liang, A. Campbell, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>18th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2025"><span class="pubyear"></span><span class="pubno">C21</span><div class="pubbody"><div class="pubtitle"><strong>The Impact of Dimensionality Reduction on Short-Term Rainfall Forecasting in Ireland using LSTM and Prophet Models</strong></div><div class="pubauthors">M. A. Azim, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>18th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2025"><span class="pubyear"></span><span class="pubno">C20</span><div class="pubbody"><div class="pubtitle"><strong>Robust Forecasting of Greenhouse Gas Emissions with Change Point and Anomaly Detection</strong></div><div class="pubauthors">Y. Zhang, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>18th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2025"><span class="pubyear"></span><span class="pubno">C19</span><div class="pubbody"><div class="pubtitle"><strong>Towards Efficient Spectral Translation: A Lightweight Image-to-Image Model for RGB-to-NIR Conversion</strong></div><div class="pubauthors">M. Y. Hossain, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>18th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2025"><span class="pubyear"></span><span class="pubno">C18</span><div class="pubbody"><div class="pubtitle"><strong>Exploring the Potential of Bilevel Optimization for Calibrating Neural Networks</strong></div><div class="pubauthors">G. Sanguin, <strong>A. Pakrashi</strong>, M. Viola, F. Rinaldi</div><div class="pubvenue"><em>32nd AIAI Irish Conference on Artificial Intelligence and Cognitive Science (AICS 2024)</em>, Dublin, Ireland</div></div></li><li class="pub" data-year="2024"><span class="pubyear">2024</span><span class="pubno">C17</span><div class="pubbody"><div class="pubtitle"><strong>Estimating Global Horizontal Irradiance of Solar Photovoltaic System from Satellite Data</strong></div><div class="pubauthors">D. J. Yericherla, G. S. Krishna, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>17th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2024"><span class="pubyear"></span><span class="pubno">C16</span><div class="pubbody"><div class="pubtitle"><strong>Using Random Forest to Estimate Low-Cost Sensor PM2.5 from MODIS MAIAC AOD in Kampala</strong></div><div class="pubauthors">P. Adong, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>17th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2024"><span class="pubyear"></span><span class="pubno">C15</span><div class="pubbody"><div class="pubtitle"><strong>Exploring the Impact of SAR Images on Wave Height Prediction Models: A Study Using XAI</strong></div><div class="pubauthors">S. Smyth, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>17th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2024"><span class="pubyear"></span><span class="pubno">C14</span><div class="pubbody"><div class="pubtitle"><strong>Deep Learning-Based Prediction of Short-Term CO2 Emissions in Ireland</strong></div><div class="pubauthors">Y. Zhang, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>17th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)</em></div></div></li><li class="pub" data-year="2024"><span class="pubyear"></span><span class="pubno">C13</span><div class="pubbody"><div class="pubtitle"><strong>Counterfactual Explanations for Misclassified Images: How Human and Machine Explanations Differ</strong></div><div class="pubauthors">E. Delaney, <strong>A. Pakrashi</strong>, D. Greene, M. T. Keane</div><div class="pubvenue"><em>Proceedings of the AAAI Conference on Artificial Intelligence</em>, Vol. 38, No. 20, pp. 22696–22696</div></div></li><li class="pub" data-year="2023"><span class="pubyear">2023</span><span class="pubno">C12</span><div class="pubbody"><div class="pubtitle"><strong>Assessing Interconnected Factors in CO2 Emissions: A Case Study of India Using Principal Component Analysis</strong></div><div class="pubauthors">Y. Zhang, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>7th IEEE Conference on Energy Internet and Energy System Integration (EI2)</em></div></div></li><li class="pub" data-year="2023"><span class="pubyear"></span><span class="pubno">C11</span><div class="pubbody"><div class="pubtitle"><strong>Nearshore Wave Prediction for Renewable Energy: Initial Results with Remote Sensing and Buoy Data</strong></div><div class="pubauthors">S. Smyth, C. O’Sullivan, <strong>A. Pakrashi</strong>, S. Dev</div><div class="pubvenue"><em>7th IEEE Conference on Energy Internet and Energy System Integration (EI2)</em></div></div></li><li class="pub" data-year="2023"><span class="pubyear"></span><span class="pubno">C10</span><div class="pubbody"><div class="pubtitle"><strong>Integrating Unsupervised Clustering and Label-specific Oversampling to Tackle Imbalanced Multi-label Data</strong></div><div class="pubauthors">P. Sadhukhan, <strong>A. Pakrashi</strong>, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>15th International Conference on Agents and Artificial Intelligence (ICAART 2023)</em>, Lisbon, Portugal</div></div></li><li class="pub" data-year="2022"><span class="pubyear">2022</span><span class="pubno">C9</span><div class="pubbody"><div class="pubtitle"><strong>Random Walk-steered Majority Undersampling</strong></div><div class="pubauthors">P. Sadhukhan, <strong>A. Pakrashi</strong>, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>IEEE International Conference on Systems, Man, and Cybernetics (SMC 2022)</em>, Prague, Czech Republic</div></div></li><li class="pub" data-year="2022"><span class="pubyear"></span><span class="pubno">C8</span><div class="pubbody"><div class="pubtitle"><strong>Training with single class images and Generalizing for multi-class images using Kasami Orthogonal Classification Layer</strong></div><div class="pubauthors">M. Saadeldin, A. Khairi, A. AbdElraheem, <strong>A. Pakrashi</strong>, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>Northern Lights Deep Learning Conference 2022</em>, Tromsø, Norway</div></div></li><li class="pub" data-year="2021"><span class="pubyear">2021</span><span class="pubno">C7</span><div class="pubbody"><div class="pubtitle"><strong>ML-NCA: Multi-label Neighbourhood Component Analysis</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong>, P. Sadhukhan, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>Third International Workshop on Learning with Imbalanced Domains: Theory and Applications (LIDTA)</em> at ECML/PKDD 2021</div></div></li><li class="pub" data-year="2020"><span class="pubyear">2020</span><span class="pubno">C6</span><div class="pubbody"><div class="pubtitle"><strong>Ramifications of Approximate Posterior Inference for Bayesian Deep Learning in Adversarial and Out-of-Distribution Settings</strong></div><div class="pubauthors">J. Mitros, <strong>A. Pakrashi</strong>, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>Adversarial Robustness in the Real World workshop</em> at ECCV 2020</div></div></li><li class="pub" data-year="2019"><span class="pubyear">2019</span><span class="pubno">C5</span><div class="pubbody"><div class="pubtitle"><strong>CascadeML: An Automatic Neural Network Architecture Evolution and Training Algorithm for Multi-label Classification</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong>, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>AI-2019: Thirty-ninth SGAI International Conference on Artificial Intelligence</em>, Cambridge, England</div><div class="pubextra"><span class="accent"><strong>Best Technical Paper Award</strong></span></div></div></li><li class="pub" data-year="2018"><span class="pubyear">2018</span><span class="pubno">C4</span><div class="pubbody"><div class="pubtitle"><strong>MeetupNet Dublin: Discovering Communities in Dublin’s Meetup Network</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong>, E. Alghamdi, B. Mac&nbsp;Namee, D. Greene</div><div class="pubvenue"><em>26th AIAI Irish Conference on Artificial Intelligence and Cognitive Science (AICS 2018)</em>, Dublin, Ireland</div></div></li><li class="pub" data-year="2017"><span class="pubyear">2017</span><span class="pubno">C3</span><div class="pubbody"><div class="pubtitle"><strong>Stacked-MLkNN: A stacking based improvement to Multi-Label k-Nearest Neighbours</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong>, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>First International Workshop on Learning with Imbalanced Domains: Theory and Applications (LIDTA)</em> at ECML/PKDD 2017</div></div></li><li class="pub" data-year="2016"><span class="pubyear">2016</span><span class="pubno">C2</span><div class="pubbody"><div class="pubtitle"><strong>Benchmarking multi-label classification algorithms</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong>, D. Greene, B. Mac&nbsp;Namee</div><div class="pubvenue"><em>24th Irish Conference on Artificial Intelligence and Cognitive Science (AICS 2016)</em>, Dublin, Ireland</div></div></li><li class="pub" data-year="2015"><span class="pubyear">2015</span><span class="pubno">C1</span><div class="pubbody"><div class="pubtitle"><strong>A new hybrid clustering approach based on heuristic Kalman algorithm</strong></div><div class="pubauthors"><strong>A. Pakrashi</strong></div><div class="pubvenue"><em>Swarm, Evolutionary, and Memetic Computing: 5th International Conference (SEMCCO 2014)</em>, Bhubaneswar, India</div></div></li></ol><h3>Edited Proceedings</h3><ol class="pubs"><li class="pub" data-year="2024"><span class="pubyear">2024</span><span class="pubno">E3</span><div class="pubbody"><div class="pubtitle"><strong>Proceedings of the 32nd Irish Conference on Artificial Intelligence and Cognitive Science</strong>, Dublin, Ireland, December 9–10, 2024</div><div class="pubauthors"><strong>A. Pakrashi</strong>, E. Rushe, B. Mac&nbsp;Namee, R. Brennan, B. Yaman (Eds.)</div><div class="pubvenue"><em>CEUR Workshop Proceedings</em></div></div></li><li class="pub" data-year="2021"><span class="pubyear">2021</span><span class="pubno">E2</span><div class="pubbody"><div class="pubtitle"><strong>Proceedings of the 29th Irish Conference on Artificial Intelligence and Cognitive Science</strong>, Dublin, Ireland, December 9–10, 2021</div><div class="pubauthors"><strong>A. Pakrashi</strong>, E. Rushe, M. H. Bazargani, B. Mac&nbsp;Namee (Eds.)</div><div class="pubvenue"><em>CEUR Workshop Proceedings</em></div></div></li><li class="pub" data-year="2020"><span class="pubyear">2020</span><span class="pubno">E1</span><div class="pubbody"><div class="pubtitle"><strong>Proceedings of the 28th Irish Conference on Artificial Intelligence and Cognitive Science</strong>, Dublin, Ireland, December 7–8, 2020</div><div class="pubauthors">L. Longo, L. Rizzo, E. Hunter, <strong>A. Pakrashi</strong> (Eds.)</div><div class="pubvenue"><em>CEUR Workshop Proceedings</em></div></div></li></ol></section>
+<footer>Generated on 01 December 2026. Copyright: Arjun Pakrashi</footer>
+</main>
+<script>
+(function() {
+  var root = document.documentElement
+  var button = document.getElementById("theme")
+  function apply(theme) {
+    root.setAttribute("data-theme", theme)
+    button.textContent = theme === "dark" ? "Light mode" : "Dark mode"
+  }
+  var stored = null
+  try {
+    stored = window.localStorage.getItem("cv-theme")
+  } catch (error) {
+    stored = null
+  }
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+  apply(stored || (prefersDark ? "dark" : "light"))
+  button.addEventListener("click", function() {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark"
+    apply(next)
+    try {
+      window.localStorage.setItem("cv-theme", next)
+    } catch (error) {
+      return
+    }
+  })
+
+  var mode = document.body.getAttribute("data-nav")
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main > section"))
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav a"))
+  var bar = document.querySelector("nav")
+  var menu = document.getElementById("menu")
+  function setMenu(open) {
+    bar.classList.toggle("open", open)
+    menu.setAttribute("aria-expanded", open ? "true" : "false")
+  }
+  menu.addEventListener("click", function() {
+    setMenu(!bar.classList.contains("open"))
+  })
+  links.forEach(function(link) {
+    link.addEventListener("click", function() {
+      setMenu(false)
+    })
+  })
+  function setActive(id) {
+    links.forEach(function(link) {
+      var active = link.getAttribute("href") === "#" + id
+      link.classList.toggle("active", active)
+      if (active) {
+        menu.textContent = "Menu: " + link.textContent
+      }
+    })
+  }
+  function known(id) {
+    return sections.some(function(section) {
+      return section.id === id
+    })
+  }
+  if (mode === "pages" && sections.length > 0) {
+    var showPage = function() {
+      var id = window.location.hash.replace("#", "")
+      if (!known(id)) {
+        id = sections[0].id
+      }
+      sections.forEach(function(section) {
+        section.classList.toggle("hidden", section.id !== id)
+      })
+      setActive(id)
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener("hashchange", showPage)
+    showPage()
+  } else if (sections.length > 0) {
+    var pending = false
+    var spy = function() {
+      pending = false
+      var line = window.innerHeight * 0.3
+      var current = sections[0].id
+      sections.forEach(function(section) {
+        if (section.getBoundingClientRect().top <= line) {
+          current = section.id
+        }
+      })
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      if (atBottom) {
+        current = sections[sections.length - 1].id
+      }
+      setActive(current)
+    }
+    window.addEventListener("scroll", function() {
+      if (!pending) {
+        pending = true
+        window.requestAnimationFrame(spy)
+      }
+    })
+    spy()
+  }
+
+  var lists = document.querySelectorAll("ol.pubs")
+  if (lists.length === 0) {
+    return
+  }
+  var host = lists[0].closest("section")
+  var tools = document.createElement("div")
+  tools.className = "pubtools"
+  var input = document.createElement("input")
+  input.type = "search"
+  input.placeholder = "Filter publications by title, author, venue or year"
+  input.setAttribute("aria-label", "Filter publications")
+  var count = document.createElement("span")
+  count.className = "count"
+  tools.appendChild(input)
+  tools.appendChild(count)
+  host.insertBefore(tools, host.querySelector("h2").nextSibling)
+  var items = host.querySelectorAll("li.pub")
+  function update() {
+    var words = input.value.toLowerCase().split(/\s+/).filter(Boolean)
+    var shown = 0
+    items.forEach(function(item) {
+      var haystack = (item.textContent + " " + item.getAttribute("data-year")).toLowerCase()
+      var match = words.every(function(word) {
+        return haystack.indexOf(word) !== -1
+      })
+      item.classList.toggle("hidden", !match)
+      if (match) {
+        shown += 1
+      }
+    })
+    host.querySelectorAll("ol.pubs").forEach(function(list) {
+      var visible = list.querySelectorAll("li.pub:not(.hidden)").length
+      list.classList.toggle("hidden", visible === 0)
+      var heading = list.previousElementSibling
+      if (heading && heading.tagName === "H3") {
+        heading.classList.toggle("hidden", visible === 0)
+      }
+    })
+    count.textContent = shown + " of " + items.length + " shown"
+  }
+  input.addEventListener("input", update)
+  update()
+})()
+</script>
+</body>
+</html>
